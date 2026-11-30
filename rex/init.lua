@@ -17,6 +17,9 @@ prefix("j", "pane.focus", { direction = "down" })
 prefix("k", "pane.focus", { direction = "up" })
 prefix("l", "pane.focus", { direction = "right" })
 
+require("display_panes")
+prefix("q", "display_panes")
+
 -- Rex has no tmux `bind -r`; hold the arrow to keep resizing
 for _, direction in ipairs({ "left", "down", "up", "right" }) do
   prefix(direction, "pane.resize", { direction = direction })
