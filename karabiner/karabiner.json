@@ -38,6 +38,7 @@
                                             "^com\\.github\\.wez\\.wezterm$",
                                             "^org\\.alacritty$",
                                             "^com\\.mitchellh\\.ghostty$",
+                                            "^com\\.superlogical\\.rex$",
                                             "^com\\.microsoft\\.VSCode$",
                                             "^com\\.jetbrains\\.",
                                             "^dev\\.zed\\.Zed$"
@@ -63,6 +64,7 @@
                                             "^com\\.github\\.wez\\.wezterm$",
                                             "^org\\.alacritty$",
                                             "^com\\.mitchellh\\.ghostty$",
+                                            "^com\\.superlogical\\.rex$",
                                             "^com\\.microsoft\\.VSCode$",
                                             "^com\\.jetbrains\\.",
                                             "^dev\\.zed\\.Zed$"
@@ -93,6 +95,7 @@
                                             "^com\\.github\\.wez\\.wezterm$",
                                             "^org\\.alacritty$",
                                             "^com\\.mitchellh\\.ghostty$",
+                                            "^com\\.superlogical\\.rex$",
                                             "^com\\.microsoft\\.VSCode$",
                                             "^com\\.jetbrains\\.",
                                             "^dev\\.zed\\.Zed$"
@@ -118,6 +121,7 @@
                                             "^com\\.github\\.wez\\.wezterm$",
                                             "^org\\.alacritty$",
                                             "^com\\.mitchellh\\.ghostty$",
+                                            "^com\\.superlogical\\.rex$",
                                             "^com\\.microsoft\\.VSCode$",
                                             "^com\\.jetbrains\\.",
                                             "^dev\\.zed\\.Zed$"
@@ -143,6 +147,7 @@
                                             "^com\\.github\\.wez\\.wezterm$",
                                             "^org\\.alacritty$",
                                             "^com\\.mitchellh\\.ghostty$",
+                                            "^com\\.superlogical\\.rex$",
                                             "^com\\.microsoft\\.VSCode$",
                                             "^com\\.jetbrains\\.",
                                             "^dev\\.zed\\.Zed$"
@@ -168,6 +173,7 @@
                                             "^com\\.github\\.wez\\.wezterm$",
                                             "^org\\.alacritty$",
                                             "^com\\.mitchellh\\.ghostty$",
+                                            "^com\\.superlogical\\.rex$",
                                             "^com\\.microsoft\\.VSCode$",
                                             "^com\\.jetbrains\\.",
                                             "^dev\\.zed\\.Zed$"
@@ -198,6 +204,7 @@
                                             "^com\\.github\\.wez\\.wezterm$",
                                             "^org\\.alacritty$",
                                             "^com\\.mitchellh\\.ghostty$",
+                                            "^com\\.superlogical\\.rex$",
                                             "^com\\.microsoft\\.VSCode$",
                                             "^com\\.jetbrains\\.",
                                             "^dev\\.zed\\.Zed$"

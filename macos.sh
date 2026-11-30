@@ -59,6 +59,8 @@ ln -Tfs $DOT_DIR/herdr "${XDG_CONFIG_HOME:-$HOME/.config}/herdr"
 ln -Tfs $DOT_DIR/wezterm "${XDG_CONFIG_HOME:-$HOME/.config}/wezterm"
 ln -Tfs $DOT_DIR/alacritty "${XDG_CONFIG_HOME:-$HOME/.config}/alacritty"
 ln -Tfs $DOT_DIR/ghostty "${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
+ln -Tfs $DOT_DIR/rex "${XDG_CONFIG_HOME:-$HOME/.config}/rex"
+bash "$DOT_DIR/rex/configure-mac-client.sh"
 
 # - fish as default shell
 FISH_BIN=$(brew --prefix)/bin/fish
