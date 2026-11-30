@@ -28,6 +28,29 @@
                         ]
                     },
                     {
+                        "description": "Rex: middle click sends cmd+click (opens links)",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.superlogical\\.rex$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": { "pointing_button": "button3" },
+                                "to": [
+                                    {
+                                        "modifiers": ["left_command"],
+                                        "pointing_button": "button1"
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "More Emacs/readline bindings everywhere (ctrl+npbf to arrow keys and ctrl+m to return/enter)",
                         "manipulators": [
                             {
