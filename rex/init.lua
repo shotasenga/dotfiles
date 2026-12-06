@@ -5,10 +5,6 @@ local function prefix(key, action, args)
   rex.bind("ctrl+space>" .. key, action, args)
 end
 
--- Rex's defaults are the other way round
-rex.bind("cmd+k", "pane.go_to")
-rex.bind("cmd+p", "session.switch")
-
 -- ctrl+space is captured here, so this passes it on to tmux or another program in the pane
 prefix("space", "pane.send_key", { key = "ctrl+space" })
 
@@ -30,6 +26,7 @@ for _, direction in ipairs({ "left", "down", "up", "right" }) do
 end
 
 prefix("g", "pane.go_to")
+prefix("shift+g", "session.switch")
 prefix("ctrl+t", "pane.rename")
 prefix("ctrl+r", "client.config.reload")
 
