@@ -20,9 +20,12 @@ rex_set interfaceStyle string useTheme
 rex_set paneDensity string compact
 rex_set sidebarPosition string left
 rex_set tabStyle string horizontal
+rex_set tabBarEdge string bottom
 rex_set tabIconTintMode string off
 rex_set inactivePaneFadeMode string both
 rex_set usesStandardInactiveWindowPaneStyles bool true
+# An experiment (Settings > Developer); may disappear once it ships or is dropped
+rex_set experiments.usesNewQuickSwitcher bool true
 
 # Terminal
 rex_set terminalFontName string "JetBrains Mono"
