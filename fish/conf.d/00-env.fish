@@ -5,6 +5,9 @@ set -x XDG_CONFIG_HOME $HOME/.config
 set -x EDITOR nvim
 set -x VISUAL $EDITOR
 
+# Also set in ~/.claude/settings.json; change both together.
+set -x MISE_DEFAULT_CONFIG_FILENAME mise.local.toml
+
 switch (uname)
     case Linux
         # echo linux
@@ -23,6 +26,7 @@ switch (uname)
         set -x PATH $BREW_HOME/opt/gnu-sed/libexec/gnubin $PATH
         set -x PATH /Applications/Emacs.app/Contents/MacOS/bin $PATH
         set -x PATH $HOME/Library/pnpm/bin $PATH
+        set -x PATH /Applications/GoLand.app/Contents/MacOS $PATH
 
         set -x DOCKER_HOST "unix://$HOME/.colima/default/docker.sock"
 end
