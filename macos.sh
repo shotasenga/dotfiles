@@ -53,6 +53,7 @@ ln -Tfs $DOT_DIR/karabiner "${HOME}/.config/karabiner"
 
 # Terminal
 ln -Tfs $DOT_DIR/fish "${XDG_CONFIG_HOME:-$HOME/.config}/fish"
+ln -Tfs $DOT_DIR/zsh/zshenv "${HOME}/.zshenv"
 ln -Tfs $DOT_DIR/tmux/tmux.conf "${HOME}/.tmux.conf"
 ln -Tfs $DOT_DIR/tmux/tmux.mac.conf "${HOME}/.tmux.env.conf"
 ln -Tfs $DOT_DIR/herdr "${XDG_CONFIG_HOME:-$HOME/.config}/herdr"

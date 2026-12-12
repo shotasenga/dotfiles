@@ -1,0 +1,3 @@
+# Claude Code's Bash tool runs a non-interactive zsh, where `check | tail` would report tail's status and hide a failing check.
+# Trade-off: a pipe closed early (`cmd | head`) then exits 141 (SIGPIPE) even when the output is fine.
+[[ -n $CLAUDECODE ]] && setopt pipefail
