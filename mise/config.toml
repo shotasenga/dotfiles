@@ -75,3 +75,9 @@ lazygit = "latest"
 neovim = "latest"
 ripgrep = "latest"
 zoxide = "latest"
+
+# Coding agents release almost daily; a shorter hold than the global one keeps them current.
+agy = { version = "latest", minimum_release_age = "1d" }
+claude = { version = "latest", minimum_release_age = "1d" }
+codex = { version = "latest", minimum_release_age = "1d" }
+pi = { version = "latest", minimum_release_age = "1d" }
