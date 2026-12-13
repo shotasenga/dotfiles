@@ -80,16 +80,6 @@ if [[ "$SHELL" != *fish ]]; then
     chsh -s $FISH_BIN
 fi
 
-# - tmux plugins
-if [ ! -d "${HOME}/.tmux/plugins" ]; then
-    mkdir -p "${HOME}/.tmux/plugins"
-fi
-
-if [ ! -e "${HOME}/.tmux/plugins/tpm" ]; then
-    # https://github.com/tmux-plugins/tpm
-    git clone git@github.com:tmux-plugins/tpm.git "${HOME}/.tmux/plugins/tpm"
-fi
-
 # - ssh key
 if [ ! -d ~/.ssh ]; then
     mkdir ~/.ssh
