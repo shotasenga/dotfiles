@@ -1,6 +1,8 @@
 alias less='less -R'
 
 alias vi="nvim"
+# Interactive only: in an rc file these settings also reach scripts, where they break -json output.
+alias sqlite3='sqlite3 -cmd ".headers on" -cmd ".mode column" -cmd ".timer on" -cmd ".changes on"'
 
 switch (uname)
     case Linux
