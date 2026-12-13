@@ -1,5 +1,7 @@
 #!/bin/sh
 # Applies the machine setup in mise/: `dot`, or `dot -E extra`; other
-# `mise bootstrap` options pass through.
+# `mise bootstrap` options pass through. Runs from the repo so mise resolves
+# the config's relative sources the same way every time.
 
+cd "$(dirname "$(realpath "$0")")/.." || exit 1
 exec mise bootstrap --self-update --update --upgrade "$@"

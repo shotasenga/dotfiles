@@ -3,20 +3,40 @@
 A set of applications and their config files + small util scripts.
 
 
-## Instruction
+## First install
 
-Install mise, then let it clone this repo, link `~/.config/mise` to its `mise/` directory, and apply the setup:
+Install mise, then let it bootstrap the machine. It clones this repo, links `~/.config/mise` to its `mise/` directory, and applies the setup:
 
 ```
 curl https://mise.run | sh
 ~/.local/bin/mise bootstrap --from https://github.com/shotasenga/dotfiles.git \
   --from-dir ~/code/shotasenga/dotfiles --config-dir mise
-xc emacs
 ```
 
 Add `-E extra --save-env` to the bootstrap to include and remember the extra apps.
 
 On Linux, system services come from the `machines` repo; this repo sets up only the user environment there.
+
+### Emacs
+
+You need to manully run `all-the-icons-install-fonts` to render icons properly.
+
+```sh
+yes | emacs --batch --eval '(load "~/.emacs.d/init.el")' --eval '(all-the-icons-install-fonts)'
+```
+
+## Update and sync
+
+To apply config changes, run `dot` (a small shell script from this repo `bin/dot`). It runs `mise bootstrap` with some flags to keep everything in sync.
+
+```sh
+dot
+```
+
+NOTE:
+- Use `dot` rather than plain `mise bootstrap`. mise can remove symlinks if you run it outside the repo.
+- Deleting a package from the config never uninstalls it: run `brew uninstall <name>`, or preview `mise bootstrap packages prune --dry-run`.
+
 
 ## File structure
 
@@ -49,22 +69,3 @@ The `.gitconfig` file has `[include]` section with a value `path = ~/.gitconfig.
 All scripts/binaries are in `$HOME/.local/bin`.
 
 
-## Tasks
-
-### Bootstrap
-
-Apply config changes: pull this repo, update mise, install what is missing, upgrade installed packages and tools, and create links. `dot` runs `mise bootstrap --self-update --update --upgrade`; add `--dry-run` to preview.
-
-To add a package, put it in the config, or run `mise bootstrap packages use -p ~/.config/mise/config.macos.toml brew-cask:<name>`. Deleting a package from the config never uninstalls it: run `brew uninstall <name>`, or preview `mise bootstrap packages prune --dry-run`.
-
-```sh
-dot
-```
-
-### Emacs
-
-You need to manully run `all-the-icons-install-fonts` to render icons properly.
-
-```sh
-yes | emacs --batch --eval '(load "~/.emacs.d/init.el")' --eval '(all-the-icons-install-fonts)'
-```
