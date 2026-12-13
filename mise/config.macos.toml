@@ -17,8 +17,6 @@
 # Terminal
 "brew:tmux" = "latest"
 "brew:herdr" = "latest"
-"brew:readline" = "latest"
-"brew:reattach-to-user-namespace" = "latest"
 "brew-cask:ghostty" = "latest"
 
 # GNU utils
@@ -28,7 +26,6 @@
 
 # CLI/Dev tools
 "brew:autojump" = "latest"
-"brew:diff-so-fancy" = "latest"
 "brew:git" = "latest"
 "brew:macos-trash" = "latest"
 "brew:openssh" = "latest"
