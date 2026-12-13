@@ -56,10 +56,15 @@ run = '''
 if [ ! -f ~/.ssh/id_ed25519 ]; then
   install -d -m 700 ~/.ssh
   ssh-keygen -t ed25519 -C "${USER}@$(hostname)"
-  gh auth login
+  gh auth login --git-protocol ssh
 fi
 bash ~/.config/mise/../gh/gh-extensions.sh
 git -C ~/.config/mise/.. config --local core.hooksPath .githooks
+# `mise bootstrap --from` clones over HTTPS; pushing goes over SSH like gh.
+url=$(git -C ~/.config/mise/.. remote get-url origin)
+case $url in
+  https://github.com/*) git -C ~/.config/mise/.. remote set-url origin "git@github.com:${url#https://github.com/}" ;;
+esac
 '''
 
 # CLI tools shared by macOS and Linux. Language runtimes stay per project.
