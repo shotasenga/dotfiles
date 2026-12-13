@@ -6,7 +6,6 @@
 "~/.config/karabiner" = "../karabiner"
 "~/.config/ghostty" = "../ghostty"
 "~/.config/wezterm" = "../wezterm"
-"~/.config/alacritty" = "../alacritty"
 "~/.config/herdr" = "../herdr"
 "~/.config/rex" = "../rex"
 # Zed writes its own files into this directory, so link file by file.
@@ -18,7 +17,6 @@
 "brew:herdr" = "latest"
 "brew:readline" = "latest"
 "brew:reattach-to-user-namespace" = "latest"
-"brew-cask:alacritty" = "latest"
 "brew-cask:ghostty" = "latest"
 
 # GNU utils
@@ -60,10 +58,6 @@
 # Customize macOS
 "brew-cask:bettertouchtool" = "latest" # settings are synced with Dropbox
 "brew-cask:karabiner-elements" = "latest"
-"brew-cask:qlprettypatch" = "latest"
-"brew-cask:qlstephen" = "latest"
-"brew-cask:quicklook-csv" = "latest"
-"brew-cask:quicklook-json" = "latest"
 
 # More apps
 "brew-cask:alfred" = "latest"
@@ -107,8 +101,9 @@ flashScreen = true # flash the screen on beep
 
 # Hooks run on every bootstrap; every command is safe to repeat.
 [bootstrap.hooks]
-# Casks that Homebrew installed are upgraded by Homebrew, not mise.
-post-packages = "if command -v brew >/dev/null; then brew upgrade --cask; fi"
+# Casks that Homebrew installed are upgraded by Homebrew, not mise. A failed cask
+# shouldn't stop the rest of the bootstrap; its error stays in the output.
+post-packages = "if command -v brew >/dev/null; then brew upgrade --cask --yes --no-quit || echo 'brew: some casks failed to upgrade' >&2; fi"
 post-defaults = [
   "bash ~/.config/rex/configure-mac-client.sh",
   "defaultbrowser firefox",
