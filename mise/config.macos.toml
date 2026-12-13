@@ -12,6 +12,8 @@
 "~/.config/zed" = { source = "../zed", mode = "symlink-each" }
 
 [bootstrap.packages]
+"brew:mas" = "latest"
+
 # Terminal
 "brew:tmux" = "latest"
 "brew:herdr" = "latest"
@@ -31,10 +33,10 @@
 "brew:macos-trash" = "latest"
 "brew:openssh" = "latest"
 "brew-cask:charles" = "latest"
+"brew-cask:aws-vault" = "latest"
 
 # Editor/IDE
 # Install Xcode by hand: it's too heavy for an unattended install.
-"brew:mas" = "latest"
 "brew-cask:emacs" = "latest"
 "brew-cask:zed" = "latest"
 "brew:aspell" = "latest"
@@ -52,20 +54,19 @@
 "brew:docker-buildx" = "latest"
 "brew:docker-compose" = "latest"
 
-# Cloud and Ops
-"brew-cask:aws-vault" = "latest"
-
-# Customize macOS
-"brew-cask:bettertouchtool" = "latest" # settings are synced with Dropbox
-"brew-cask:karabiner-elements" = "latest"
-
 # More apps
+# "brew-cask:bettertouchtool" = "latest" # install via official website
+"brew-cask:1password" = "latest"
+"brew-cask:1password-cli" = "latest"
 "brew-cask:alfred" = "latest"
-"mas:1470584107" = "latest" # Dato
 "brew-cask:appcleaner" = "latest"
-"brew:sox" = "latest"
+"brew-cask:karabiner-elements" = "latest"
+"brew-cask:obsidian" = "latest"
 "brew-cask:tldraw" = "latest"
-"brew-cask:handy" = "latest"
+"brew:sox" = "latest"
+"mas:1470584107" = "latest" # Dato
+"mas:904280696" = "latest" # Things
+# "brew-cask:handy" = "latest"
 
 # Fonts
 "brew-cask:font-jetbrains-mono" = "latest"

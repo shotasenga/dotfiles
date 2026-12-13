@@ -1,9 +1,5 @@
 # Personal apps, installed only with `mise -E extra bootstrap`.
 [bootstrap.packages]
-"brew-cask:1password" = "latest"
-"brew-cask:1password-cli" = "latest"
 "brew-cask:anki" = "latest"
-"brew-cask:obsidian" = "latest"
-# "brew-cask:syncthing" = "latest"
-"mas:904280696" = "latest" # Things
+"brew-cask:syncthing" = "latest"
 "mas:1055511498" = "latest" # Day One
