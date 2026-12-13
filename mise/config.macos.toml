@@ -25,7 +25,6 @@
 "brew:gnu-sed" = "latest"
 
 # CLI/Dev tools
-"brew:autojump" = "latest"
 "brew:git" = "latest"
 "brew:macos-trash" = "latest"
 "brew:openssh" = "latest"
