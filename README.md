@@ -20,7 +20,6 @@ xc emacs
 |------------|----------------------------------------|
 | setup.sh   | The main setup script                  |
 | macos.sh   | for macOS                              |
-| arch.sh    | for Arch Linux                         |
 
 
 ## Machine specific local settings

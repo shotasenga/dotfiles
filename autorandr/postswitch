@@ -1,3 +1,0 @@
-#!/bin/sh
-# TODO: can I configure this vlaue globaly?
-xset r rate 180 40
