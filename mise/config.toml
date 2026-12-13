@@ -20,3 +20,14 @@ idiomatic_version_file_enable_tools = [
 ]
 
 python.uv_venv_auto = "source"
+
+# CLI tools shared by macOS and Linux. Language runtimes stay per project.
+[tools]
+fd = "latest"
+fzf = "latest"
+gh = "latest"
+jj = "latest"
+jq = "latest"
+lazygit = "latest"
+neovim = "latest"
+ripgrep = "latest"

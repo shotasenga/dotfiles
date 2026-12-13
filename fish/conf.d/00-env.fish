@@ -32,3 +32,14 @@ switch (uname)
 end
 
 set -x PATH $HOME/.local/bin $PATH
+
+# Fish loads the mise package's own activation (vendor_conf.d) after every
+# conf.d file, too late for later conf.d files that use mise's tools (fzf).
+set -x MISE_FISH_AUTO_ACTIVATE 0
+if type -q mise
+    if status is-interactive
+        mise activate fish | source
+    else
+        mise activate fish --shims | source
+    end
+end

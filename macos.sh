@@ -44,6 +44,13 @@ fi
 
 mas upgrade
 
+# CLI tools from mise/config.toml. From $HOME so only the global config's tools
+# are installed, not a project's; shims put them on PATH for the rest of this script.
+mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}"
+ln -Tfs $DOT_DIR/mise "${XDG_CONFIG_HOME:-$HOME/.config}/mise"
+(cd "$HOME" && mise install)
+eval "$(mise activate bash --shims)"
+
 # WARN: it replaces the target files if exist
 mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}"
 
@@ -99,7 +106,6 @@ bash $DOT_DIR/gh/gh-extensions.sh
 
 # Dev tools
 ln -Tfs $DOT_DIR/git "${XDG_CONFIG_HOME:-$HOME/.config}/git"
-ln -Tfs $DOT_DIR/mise "${XDG_CONFIG_HOME:-$HOME/.config}/mise"
 ln -Tfs $DOT_DIR/emacs "${HOME}/.emacs.d"
 ln -Tfs $DOT_DIR/nvim "${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
 mkdir -p "${HOME}/.local/bin"
