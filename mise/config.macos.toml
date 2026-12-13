@@ -1,0 +1,124 @@
+# macOS part of the machine setup; miserc.toml makes mise load it on macOS only.
+
+[dotfiles]
+"~/.zshenv" = "../zsh/zshenv"
+"~/.tmux.conf" = "../tmux/tmux.conf"
+"~/.tmux.env.conf" = "../tmux/tmux.mac.conf"
+"~/.config/karabiner" = "../karabiner"
+"~/.config/ghostty" = "../ghostty"
+"~/.config/wezterm" = "../wezterm"
+"~/.config/alacritty" = "../alacritty"
+"~/.config/herdr" = "../herdr"
+"~/.config/rex" = "../rex"
+# Zed writes its own files into this directory, so link file by file.
+"~/.config/zed" = { source = "../zed", mode = "symlink-each" }
+
+[bootstrap.packages]
+# Terminal
+"brew:tmux" = "latest"
+"brew:herdr" = "latest"
+"brew:readline" = "latest"
+"brew:reattach-to-user-namespace" = "latest"
+"brew-cask:alacritty" = "latest"
+"brew-cask:ghostty" = "latest"
+
+# GNU utils
+"brew:coreutils" = "latest"
+"brew:findutils" = "latest"
+"brew:gnu-sed" = "latest"
+
+# CLI/Dev tools
+"brew:autojump" = "latest"
+"brew:diff-so-fancy" = "latest"
+"brew:ffmpeg" = "latest"
+"brew:git" = "latest"
+"brew:imagemagick" = "latest"
+"brew:macos-trash" = "latest"
+"brew:jwt-cli" = "latest"
+"brew:openssh" = "latest"
+"brew:pstree" = "latest"
+"brew:rename" = "latest"
+"brew:tree" = "latest"
+"brew:unar" = "latest" # https://theunarchiver.com/command-line
+"brew:watch" = "latest"
+"brew-cask:charles" = "latest"
+
+# Editor/IDE
+# Install Xcode by hand: it's too heavy for an unattended install.
+"brew:mas" = "latest"
+"brew-cask:emacs" = "latest"
+"brew-cask:zed" = "latest"
+"brew:aspell" = "latest"
+# brew:ctags conflicts with universal-ctags, which global uses; Emacs has its own ctags.
+
+# Web browser
+"brew:defaultbrowser" = "latest"
+"brew-cask:firefox" = "latest"
+"brew-cask:google-chrome" = "latest"
+
+# VM/Container (colima instead of the Docker Desktop cask)
+"brew:lima" = "latest"
+"brew:colima" = "latest"
+"brew:docker" = "latest"
+"brew:docker-buildx" = "latest"
+"brew:docker-compose" = "latest"
+
+# Cloud and Ops
+"brew:act" = "latest"
+"brew:awscli" = "latest"
+"brew-cask:aws-vault" = "latest"
+
+# Customize macOS
+"brew-cask:bettertouchtool" = "latest" # settings are synced with Dropbox
+"brew-cask:karabiner-elements" = "latest"
+"brew-cask:qlprettypatch" = "latest"
+"brew-cask:qlstephen" = "latest"
+"brew-cask:quicklook-csv" = "latest"
+"brew-cask:quicklook-json" = "latest"
+
+# More apps
+"brew-cask:alfred" = "latest"
+"mas:1470584107" = "latest" # Dato
+"brew-cask:appcleaner" = "latest"
+"brew:sox" = "latest"
+"brew-cask:tldraw" = "latest"
+"brew-cask:handy" = "latest"
+
+# Fonts
+"brew-cask:font-jetbrains-mono" = "latest"
+"brew-cask:font-hack-nerd-font" = "latest"
+
+# `defaults delete <domain> <key>` goes back to the default.
+[bootstrap.settings.macos.dock]
+tilesize = 16
+magnification = true
+largesize = 128
+orientation = "left"
+autohide = true
+
+[bootstrap.settings.macos.finder]
+show_all_files = true
+show_pathbar = true
+
+[bootstrap.settings.macos.keyboard]
+key_repeat = 3
+initial_key_repeat = 20
+press_and_hold = false
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+NSMenuEnableActionImages = false # hide icons in menu items
+"com.apple.swipescrolldirection" = false # disable natural scrolling
+AppleShowAllExtensions = true
+NSAutomaticPeriodSubstitutionEnabled = false # no period after a double space
+NSAutomaticDashSubstitutionEnabled = false
+NSAutomaticQuoteSubstitutionEnabled = false
+
+[bootstrap.settings.macos.defaults."com.apple.universalaccess"]
+flashScreen = true # flash the screen on beep
+
+# Hooks run on every bootstrap; both commands are safe to repeat.
+[bootstrap.hooks]
+post-defaults = [
+  "bash ~/.config/rex/configure-mac-client.sh",
+  "defaultbrowser firefox",
+]

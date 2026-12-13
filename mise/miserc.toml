@@ -1,0 +1,2 @@
+# Loads config.macos.toml or config.linux.toml for the current platform.
+auto_env = true

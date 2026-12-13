@@ -1,3 +1,7 @@
+# The mise version this config was last tested with: bump it after changing and
+# testing the config. Soft, so an older mise warns instead of failing in every shell.
+min_version = { soft = "2026.12.6" }
+
 [settings]
 verbose = false
 
@@ -20,6 +24,33 @@ idiomatic_version_file_enable_tools = [
 ]
 
 python.uv_venv_auto = "source"
+
+# Machine setup for `mise bootstrap`. macOS-only parts are in config.macos.toml.
+# Relative sources resolve from ~/.config/mise, which links to this directory.
+[dotfiles]
+"~/.config/fish" = "../fish"
+"~/.config/git" = "../git"
+"~/.config/nvim" = "../nvim"
+"~/.emacs.d" = "../emacs"
+"~/.local/bin" = { source = "../bin", mode = "symlink-each" }
+
+[bootstrap.packages]
+fish = "latest"
+
+[bootstrap.user]
+login_shell = "fish"
+
+[tasks.bootstrap]
+description = "Account setup that bootstrap has no section for"
+run = '''
+if [ ! -f ~/.ssh/id_ed25519 ]; then
+  install -d -m 700 ~/.ssh
+  ssh-keygen -t ed25519 -C "${USER}@$(hostname)"
+  gh auth login
+fi
+bash ~/.config/mise/../gh/gh-extensions.sh
+git -C ~/.config/mise/.. config --local core.hooksPath .githooks
+'''
 
 # CLI tools shared by macOS and Linux. Language runtimes stay per project.
 [tools]

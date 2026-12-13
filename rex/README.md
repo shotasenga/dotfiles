@@ -1,6 +1,6 @@
 # Rex
 
-Config for the [Rex](https://www.superlogical.com/rex/docs) terminal. `macos.sh` links this directory to `~/.config/rex` and runs `configure-mac-client.sh`.
+Config for the [Rex](https://www.superlogical.com/rex/docs) terminal. `mise/config.macos.toml` links this directory to `~/.config/rex` and runs `configure-mac-client.sh` on every `mise bootstrap`.
 
 ## What goes where
 
