@@ -1,0 +1,4 @@
+# Linux part of the machine setup; miserc.toml makes mise load it on Linux only.
+
+[bootstrap.packages]
+"apt:trash-cli" = "latest" # `del` in fish

@@ -45,6 +45,7 @@ NOTE:
 | bin/dot                 | Applies config changes; see Tasks                                       |
 | mise/config.toml        | Shared setup: links, CLI tools, login shell, the `bootstrap` task       |
 | mise/config.macos.toml  | macOS only: Homebrew and App Store packages, preferences, links         |
+| mise/config.linux.toml  | Linux only: apt packages                                                |
 | mise/config.extra.toml  | Extra apps, applied with `-E extra`                                     |
 
 
