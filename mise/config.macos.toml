@@ -105,8 +105,10 @@ NSAutomaticQuoteSubstitutionEnabled = false
 [bootstrap.settings.macos.defaults."com.apple.universalaccess"]
 flashScreen = true # flash the screen on beep
 
-# Hooks run on every bootstrap; both commands are safe to repeat.
+# Hooks run on every bootstrap; every command is safe to repeat.
 [bootstrap.hooks]
+# Casks that Homebrew installed are upgraded by Homebrew, not mise.
+post-packages = "if command -v brew >/dev/null; then brew upgrade --cask; fi"
 post-defaults = [
   "bash ~/.config/rex/configure-mac-client.sh",
   "defaultbrowser firefox",
