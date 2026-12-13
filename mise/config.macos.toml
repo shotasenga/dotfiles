@@ -1,7 +1,6 @@
 # macOS part of the machine setup; miserc.toml makes mise load it on macOS only.
 
 [dotfiles]
-"~/.zshenv" = "../zsh/zshenv"
 "~/.tmux.conf" = "../tmux/tmux.conf"
 "~/.tmux.env.conf" = "../tmux/tmux.mac.conf"
 "~/.config/karabiner" = "../karabiner"
@@ -30,17 +29,9 @@
 # CLI/Dev tools
 "brew:autojump" = "latest"
 "brew:diff-so-fancy" = "latest"
-"brew:ffmpeg" = "latest"
 "brew:git" = "latest"
-"brew:imagemagick" = "latest"
 "brew:macos-trash" = "latest"
-"brew:jwt-cli" = "latest"
 "brew:openssh" = "latest"
-"brew:pstree" = "latest"
-"brew:rename" = "latest"
-"brew:tree" = "latest"
-"brew:unar" = "latest" # https://theunarchiver.com/command-line
-"brew:watch" = "latest"
 "brew-cask:charles" = "latest"
 
 # Editor/IDE
@@ -64,8 +55,6 @@
 "brew:docker-compose" = "latest"
 
 # Cloud and Ops
-"brew:act" = "latest"
-"brew:awscli" = "latest"
 "brew-cask:aws-vault" = "latest"
 
 # Customize macOS

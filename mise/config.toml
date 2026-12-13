@@ -33,9 +33,18 @@ python.uv_venv_auto = "source"
 "~/.config/nvim" = "../nvim"
 "~/.emacs.d" = "../emacs"
 "~/.local/bin" = { source = "../bin", mode = "symlink-each" }
+"~/.zshenv" = "../zsh/zshenv"
 
+# No manager prefix: Homebrew on macOS, apt on Debian.
 [bootstrap.packages]
 fish = "latest"
+ffmpeg = "latest"
+imagemagick = "latest"
+pstree = { names = { apt = "psmisc" } }
+rename = "latest"
+tree = "latest"
+unar = "latest" # https://theunarchiver.com/command-line
+watch = { names = { apt = "procps" } }
 
 [bootstrap.user]
 login_shell = "fish"
@@ -54,10 +63,13 @@ git -C ~/.config/mise/.. config --local core.hooksPath .githooks
 
 # CLI tools shared by macOS and Linux. Language runtimes stay per project.
 [tools]
+act = "latest"
+aws-cli = "latest"
 fd = "latest"
 fzf = "latest"
 gh = "latest"
 jj = "latest"
+jwt = "latest"
 jq = "latest"
 lazygit = "latest"
 neovim = "latest"
