@@ -32,3 +32,8 @@ rex_set terminalFontName string "JetBrains Mono"
 rex_set terminalFontPointSize float 13
 rex_set terminalCursorStyle string bar
 rex_set terminalOptionKeyBehavior string actsAsAlt
+rex_set terminalCopyOnSelect bool true
+
+# Settings > Integrations > "Let agents name sessions" off: agents leave the session name alone.
+# This toggle lives in each agent's hook, not in the app's prefs, so setup also installs Rex's skill and hooks.
+rex skill setup --session-naming=false >/dev/null
